@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קרוז - AI עוזר חכם</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .chat-container { max-height: 500px; }
+        .message { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .loading { animation: pulse 1.5s ease-in-out infinite alternate; }
+        @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">🤖 קרוז</h1>
+            <p class="text-xl text-white opacity-90">עוזר AI חכם - צ'אט, תמונות וסרטונים</p>
+        </div>
+
+        <!-- Main App -->
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white rounded-lg shadow-xl p-6">
+                <!-- Tabs -->
+                <div class="flex mb-6 border-b">
+                    <button onclick="switchTab('chat')" id="chat-tab" class="px-6 py-3 font-semibold text-blue-600 border-b-2 border-blue-600">
+                        💬 צ'אט
+                    </button>
+                    <button onclick="switchTab('image')" id="image-tab" class="px-6 py-3 font-semibold text-gray-600 hover:text-blue-600">
+                        🖼️ יצירת תמונות
+                    </button>
+                    <button onclick="switchTab('video')" id="video-tab" class="px-6 py-3 font-semibold text-gray-600 hover:text-blue-600">
+                        🎬 יצירת סרטונים
+                    </button>
+                </div>
+
+                <!-- Chat Tab -->
+                <div id="chat-panel">
+                    <div class="chat-container overflow-y-auto border rounded-lg p-4 mb-4 bg-gray-50" id="chat-messages">
+                        <div class="message bg-blue-100 p-3 rounded-lg mb-3">
+                            <strong>קרוז:</strong> שלום! אני קרוז, העוזר החכם שלך. איך אני יכול לעזור היום? 🚀
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="chat-input" placeholder="כתוב הודעה..." 
+                               class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="sendMessage()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            שלח
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image Tab -->
+                <div id="image-panel" class="hidden">
+                    <div class="space-y-4">
+                        <input type="text" id="image-prompt" placeholder="תאר את התמונה שאתה רוצה ליצור..." 
+                               class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="generateImage()" id="image-btn" 
+                                class="w-full px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">
+                            🖼️ צור תמונה
+                        </button>
+                        <div id="image-result" class="hidden text-center">
+                            <img id="generated-image" class="mx-auto rounded-lg shadow-lg max-w-full" style="max-height: 400px;">
+                            <p class="mt-2 text-gray-600">התמונה שלך מוכנה! 🎨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Tab -->
+                <div id="video-panel" class="hidden">
+                    <div class="space-y-4">
+                        <textarea id="video-prompt" placeholder="תאר את הסרטון שאתה רוצה ליצור..." 
+                                  rows="3" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <div class="grid grid-cols-2 gap-4">
+                            <select id="video-duration" class="px-4 py-2 border rounded-lg">
+                                <option value="4">4 שניות</option>
+                                <option value="6" selected>6 שניות</option>
+                                <option value="8">8 שניות</option>
+                            </select>
+                            <select id="video-format" class="px-4 py-2 border rounded-lg">
+                                <option value="16:9" selected>רחב (16:9)</option>
+                                <option value="9:16">אנכי (9:16)</option>
+                            </select>
+                        </div>
+                        <button onclick="generateVideo()" id="video-btn" 
+                                class="w-full px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-semibold">
+                            🎬 צור סרטון
+                        </button>
+                        <div id="video-result" class="hidden text-center">
+                            <video id="generated-video" controls class="mx-auto rounded-lg shadow-lg max-w-full" style="max-height: 400px;"></video>
+                            <p class="mt-2 text-gray-600">הסרטון שלך מוכן! 🎬</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

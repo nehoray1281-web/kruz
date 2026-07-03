@@ -1,0 +1,26 @@
+{
+  "name": "kruz",
+  "version": "1.0.0",
+  "description": "קרוז - אפליקציית AI מלאה עם צ'אט, יצירת תמונות וסרטונים",
+  "main": "api.js",
+  "scripts": {
+    "start": "node api.js",
+    "dev": "nodemon api.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "ai",
+    "chatbot",
+    "image-generation",
+    "video-generation",
+    "hebrew"
+  ],
+  "author": "nehoray1281-web",
+  "license": "MIT"
+}
